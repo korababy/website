@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- Built by scripts/build_website_site.js from website/, 2026-11-20. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Kora Baby — Open Kora Baby</title>
+  <link rel="icon" href="../img/icon.png">
+  <meta name="theme-color" content="#0a0b0e">
+  <style>
+    @font-face{font-family:Poppins;src:url('../fonts/Poppins_700Bold.ttf');font-weight:700;font-display:swap}
+    @font-face{font-family:Inter;src:url('../fonts/Inter_400Regular.ttf');font-weight:400;font-display:swap}
+    :root{color-scheme:dark;--ink:#f4f5f7;--soft:#a3a8b4;--page:#0a0b0e;--card:#15171c}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(70% 50% at 50% 50%,rgba(91,97,112,.34),transparent 72%),var(--page);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;padding:24px 16px;-webkit-font-smoothing:antialiased}
+    main{width:100%;max-width:460px;background:var(--card);border-radius:32px;padding:40px 30px;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 40px 90px -40px rgba(0,0,0,.9)}
+    main>img{width:64px;height:64px;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+    h1{font:700 28px/1.15 Poppins,system-ui,sans-serif;margin:22px 0 10px;letter-spacing:-.025em}
+    p{margin:0;color:var(--soft)}
+    a.open{display:none;margin-top:28px;min-height:54px;border-radius:999px;background:var(--ink);color:var(--page);text-decoration:none;font:700 16px/54px Poppins,system-ui,sans-serif}
+    .phone a.open{display:block}
+    .get{margin-top:30px;font-size:15px}
+    a.store{display:inline-block;line-height:0;margin:13px 0 0}
+    a.store img{display:block;height:54px;width:auto}
+    a:focus-visible{outline:2px solid #9cc0ff;outline-offset:3px}
+  </style>
+</head>
+<body>
+<main>
+  <img src="../img/icon.png" alt="Kora Baby">
+  <h1 id="title">Open Kora Baby</h1>
+  <p id="lead">Tap the button to go back to Kora Baby. If nothing happens, open it from your Home Screen.</p>
+  <a class="open" id="open" href="korababy://">Open Kora Baby</a>
+  <p class="get" id="get">Don’t have Kora Baby yet?</p>
+  <a class="store" href="https://apps.apple.com/ch/app/kora-baby-babytagebuch/id6789930203"><img id="badge" src="../img/app-store-badge-en.svg" alt="Download on the App Store" width="120" height="40"></a>
+</main>
+<script>
+(function () {
+  var WORDS = {
+    en: {},
+    de: {
+      title: 'Kora Baby öffnen',
+      lead: 'Tippe auf den Button, um zu Kora Baby zurückzukehren. Wenn nichts passiert, öffne die App auf deinem Home-Bildschirm.',
+      desk: 'Öffne Kora Baby auf deinem iPhone.',
+      open: 'Kora Baby öffnen',
+      get: 'Du hast Kora Baby noch nicht?',
+      badge: 'Laden im App Store',
+      pageTitle: 'Kora Baby – Kora Baby öffnen'
+    },
+    it: {
+      title: 'Apri Kora Baby',
+      lead: 'Tocca il pulsante per tornare su Kora Baby. Se non succede nulla, apri l’app dalla schermata Home.',
+      desk: 'Apri Kora Baby sul tuo iPhone.',
+      open: 'Apri Kora Baby',
+      get: 'Non hai ancora Kora Baby?',
+      badge: 'Scarica su App Store',
+      pageTitle: 'Kora Baby — Apri Kora Baby'
+    },
+    fr: {
+      title: 'Ouvrir Kora Baby',
+      lead: 'Touche le bouton pour revenir dans Kora Baby. Si rien ne se passe, ouvre l’app depuis ton écran d’accueil.',
+      desk: 'Ouvre Kora Baby sur ton iPhone.',
+      open: 'Ouvrir Kora Baby',
+      get: 'Tu n’as pas encore Kora Baby ?',
+      badge: 'Télécharger dans l’App Store',
+      pageTitle: 'Kora Baby — Ouvrir Kora Baby'
+    }
+  };
+  var EN = {
+    title: 'Open Kora Baby',
+    lead: 'Tap the button to go back to Kora Baby. If nothing happens, open it from your Home Screen.',
+    desk: 'Open Kora Baby on your iPhone.',
+    open: 'Open Kora Baby',
+    get: 'Don’t have Kora Baby yet?',
+    badge: 'Download on the App Store',
+    pageTitle: 'Kora Baby — Open Kora Baby'
+  };
+  var lang = String(new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  if (!WORDS.hasOwnProperty(lang)) {
+    lang = 'en';
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+    for (var i = 0; i < langs.length; i++) {
+      var l = String(langs[i]).slice(0, 2).toLowerCase();
+      if (WORDS.hasOwnProperty(l)) { lang = l; break; }
+    }
+  }
+  var w = WORDS[lang];
+  function say(k) { return w[k] || EN[k]; }
+  var ua = navigator.userAgent || '';
+  var phone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  document.documentElement.lang = lang;
+  document.title = say('pageTitle');
+  document.getElementById('title').textContent = say('title');
+  document.getElementById('lead').textContent = say(phone ? 'lead' : 'desk');
+  document.getElementById('open').textContent = say('open');
+  document.getElementById('get').textContent = say('get');
+  var badge = document.getElementById('badge');
+  badge.src = '../img/app-store-badge-' + lang + '.svg';
+  badge.alt = say('badge');
+  if (phone) document.body.className = 'phone';
+})();
+</script>
+</body>
+</html>
