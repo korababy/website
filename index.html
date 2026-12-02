@@ -445,6 +445,12 @@ header { --prog: 0; } header::after { content: ""; position: absolute; left: 0; 
 .cta .store { margin: 13px 0; }
 .hero .founding { display: inline-block; margin-top: 6px; padding: 8px 16px; border-radius: 999px; font: 600 15px/1.3 Inter, sans-serif; color: #2c2108; background: linear-gradient(135deg, #fbf5e6 0%, #f1e3bf 45%, #fdf8ec 62%, #d9bb7c 100%); }
 @media (max-width: 600px) { .hero .founding { font-size: 13px; padding: 8px 14px; } }
+.phone, .sky .phone, .sky .p0, .sky .p2, .hl .phone, .lk-stage .phone, .lk-card .phone { aspect-ratio: 1350 / 2760; background: none; padding: 0; border-radius: 0; box-shadow: none; filter: none; }
+.phone img { border-radius: 0; object-fit: contain; }
+.lk-stage .phone, .lk-stage .phone.swap { transform: translateX(-50%); filter: none; }
+.lk-stage .phone::after { content: none; }
+.look { --pw: calc((var(--lkh) - 172px) * 1350 / 2760); }
+.lk-card { transform: scale(calc(.82 + .18 * var(--k, 0))); }
 </style>
 </head>
 <body>
@@ -468,9 +474,9 @@ header { --prog: 0; } header::after { content: ""; position: absolute; left: 0; 
     <p class="founding">Be one of the first 20 and get Kora Premium for free</p>
   </div>
   <div class="sky">
-    <div class="phone p0"><img src="shots/sleep.jpg" alt="Kora Baby’s Sleep page"></div>
-    <div class="phone p1"><img src="shots/home.jpg" alt="Kora Baby’s Home page"></div>
-    <div class="phone p2"><img src="shots/insights.jpg" alt="Kora Baby’s Insights page"></div>
+    <div class="phone p0"><img src="shots/framed/sleep.webp" alt="Kora Baby’s Sleep page"></div>
+    <div class="phone p1"><img src="shots/framed/home.webp" alt="Kora Baby’s Home page"></div>
+    <div class="phone p2"><img src="shots/framed/insights.webp" alt="Kora Baby’s Insights page"></div>
   </div>
 </section>
 
@@ -621,7 +627,7 @@ document.querySelectorAll('[data-bill]').forEach((b) => b.addEventListener('clic
 function lkMobile(items, box) {
   let m = box.querySelector('.lk-m'); if (!m) { m = document.createElement('div'); m.className = 'lk-m'; box.appendChild(m); }
   m.innerHTML = '<div class="lk-head"><b></b></div><div class="lk-rail">' + items.map((x) => '<article class="lk-card"><div class="phone"><img loading="lazy" data-s="' + x[1] + '" alt="' + x[0] + '"></div></article>').join('') + '</div><div class="lk-dots">' + items.map(() => '<i></i>').join('') + '</div>';
-  m.querySelectorAll('img').forEach((i) => { i.src = 'shots/' + i.dataset.s + '.jpg'; });
+  m.querySelectorAll('img').forEach((i) => { i.src = 'shots/framed/' + i.dataset.s + '.webp'; });
   const rail = m.querySelector('.lk-rail'), dots = m.querySelectorAll('.lk-dots i'), head = m.querySelector('.lk-head'), headB = head.firstChild, cards = Array.from(rail.children);
   let last = -1, wait = false;
   const mark = () => { wait = false; const w = rail.clientWidth, mid = rail.scrollLeft + w / 2; let n = 0, best = 1e9;
@@ -665,14 +671,14 @@ const LK = [
 ];
 (function () {
   const box = document.getElementById('lk'), list = document.getElementById('lk-list'), groups = document.getElementById('lk-groups'), img = document.getElementById('lk-img'), cap = document.getElementById('lk-cap'), num = document.getElementById('lk-n'), phone = document.getElementById('lk-phone');
-  LK.forEach((g) => g[1].forEach((m) => { new Image().src = 'shots/' + m[1] + '.jpg'; }));
+  LK.forEach((g) => g[1].forEach((m) => { new Image().src = 'shots/framed/' + m[1] + '.webp'; }));
   groups.innerHTML = LK.map((g, k) => '<button role="tab" aria-selected="' + (k === 0) + '">' + g[0] + '</button>').join('');
   let grp = 0, cur = -1, items = [];
   function show(n) { n = (n + items.length) % items.length; cur = n; const m = items[n];
     list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('on', k === n));
     box.style.setProperty('--tint', m[2]); cap.innerHTML = '<b>' + m[3] + '</b> ' + m[4]; num.textContent = (n + 1) + ' / ' + items.length;
     img.style.opacity = 0; phone.classList.add('swap');
-    setTimeout(() => { img.src = 'shots/' + m[1] + '.jpg'; img.alt = m[0]; img.style.opacity = 1; phone.classList.remove('swap'); }, 240);
+    setTimeout(() => { img.src = 'shots/framed/' + m[1] + '.webp'; img.alt = m[0]; img.style.opacity = 1; phone.classList.remove('swap'); }, 240);
     const li = list.children[n]; if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: li.offsetLeft - 18, behavior: 'smooth' }); }
   function group(g) { grp = g; items = LK[g][1];
     groups.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', k === g));
