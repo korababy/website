@@ -58,7 +58,18 @@
       h1{max-width:13ch;font-size:clamp(38px,11vw,56px)}
       .card{max-width:560px;border-radius:28px}.copy{max-width:560px}
     }
-  </style>
+:root{color-scheme:light;--ink:#12203a;--soft:rgba(18,32,58,.7);--bg:#eef1f7;--tile:linear-gradient(165deg,rgba(255,255,255,.72),rgba(255,255,255,.34) 55%,rgba(255,255,255,.5));--edge:rgba(18,32,58,.09);--link:#2a5bc0}
+body{background:radial-gradient(120% 520px at 50% 0,#d9e4f6,rgba(217,228,246,0) 70%) no-repeat,#eef1f7}
+header{background:rgba(244,246,252,.7);border-bottom:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px -22px rgba(40,58,120,.5)}
+.card{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.62),0 30px 54px -36px rgba(40,58,120,.42),0 2px 6px -2px rgba(40,58,120,.1)}
+.card::before{background:none}
+.scene::before{background:radial-gradient(90% 46% at 50% 62%,rgba(150,176,232,.3),transparent 72%)}
+button{color:#fff}
+.fan img{aspect-ratio:1350/2760;border:0;border-radius:0;box-shadow:none}
+.fan img:first-child{transform:translateX(-128%)}
+.fan img:last-child{transform:translateX(28%)}
+footer{background:rgba(255,255,255,.5);border-top:1px solid rgba(255,255,255,.9)}
+</style>
 </head>
 <body>
 <header>
@@ -77,7 +88,7 @@
       <p data-w="cardLead">The launch list is closed. Kora Baby is on the App Store now.</p>
       <div id="act"><a class="store" href="https://apps.apple.com/ch/app/kora-baby-babytagebuch/id6789930203"><img id="badge" src="../img/app-store-badge-en.svg" alt="Download on the App Store" width="120" height="40"></a></div>
     </div>
-    <div class="fan" aria-hidden="true"><img src="../shots/sleep.jpg" alt=""><img src="../shots/home.jpg" alt=""><img src="../shots/insights.jpg" alt=""></div>
+    <div class="fan" aria-hidden="true"><img src="../shots/framed/sleep.webp" alt=""><img src="../shots/framed/home.webp" alt=""><img src="../shots/framed/insights.webp" alt=""></div>
   </section>
   <p class="note" data-w="note">Switzerland first. Kora Baby is on iPhone. Android is planned later, with no date promised.</p>
 </main>
